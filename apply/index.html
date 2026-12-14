@@ -110,7 +110,7 @@ img,video{display:block;max-width:100%}
 .nums div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
 .nums strong{font:400 clamp(46px,13vw,84px)/.95 var(--en);letter-spacing:.01em;white-space:nowrap}
 .nums strong em{font-style:normal;color:var(--red);margin:0 .06em}
-.nums span{font-size:16px;font-weight:700;color:#3A3330;text-align:right}
+.nums span{font-size:16px;font-weight:400;color:#5A514D;text-align:right}
 .src{font-size:14px;color:#5A514D;margin-top:16px;line-height:1.6}
 @media(min-width:900px){.nums{grid-template-columns:repeat(3,1fr)}.nums div{display:block;padding:32px 32px 32px 0}.nums div+div{padding-left:40px;border-left:1px solid var(--line)}.nums span{display:block;text-align:left;margin-top:16px;font-size:19px}}
 
@@ -119,13 +119,13 @@ img,video{display:block;max-width:100%}
 .steps3{list-style:none;padding:0;margin-top:36px;display:grid;gap:0}
 .steps3 li{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
 .steps3 li:last-child{border-bottom:1px solid var(--line)}
-.steps3 .t{font:400 13px/1.2 var(--en);letter-spacing:.12em;color:var(--red);padding-top:6px}
-.steps3 h3{font:400 26px/1.2 var(--hd)}
-.steps3 p{color:var(--mute);font-size:15px;margin-top:4px}
+.steps3 .t{font:400 15px/1.2 var(--en);letter-spacing:.1em;color:var(--red);padding-top:8px}
+.steps3 h3{font:400 28px/1.25 var(--hd)}
+.steps3 p{color:#4F4743;font-size:17px;line-height:1.55;margin-top:8px}
 .bar{height:6px;background:var(--paper2);margin-top:14px;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 .in .bar i{width:var(--v)}
-@media(min-width:900px){.steps3{grid-template-columns:repeat(3,1fr);column-gap:40px}.steps3 li{grid-template-columns:1fr;border-bottom:1px solid var(--line)}}
+@media(min-width:900px){.steps3{grid-template-columns:repeat(3,1fr);column-gap:48px}.steps3 li{grid-template-columns:1fr;gap:12px;padding:32px 0;border-bottom:1px solid var(--line)}.steps3 .t{font-size:17px;padding-top:0}.steps3 h3{font-size:34px}.steps3 p{font-size:19px}}
 
 /* cases */
 .case{margin-top:40px;display:grid;gap:20px;grid-template-areas:"head" "vid" "data"}
@@ -241,14 +241,15 @@ img,video{display:block;max-width:100%}
 
 /* where */
 .where{display:grid;gap:32px}
-.shot{position:relative;width:min(78vw,320px);margin:0 auto;background:var(--white);box-shadow:0 30px 60px -28px rgba(20,16,16,.5);padding:8px}
-.shot .scr{height:min(120vw,520px);overflow:hidden}
-.shot img{width:100%;animation:scr 14s ease-in-out infinite alternate}
 @keyframes scr{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(calc(-100% + min(120vw,520px)))}}
 .spec{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--ink)}
 .spec li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .spec b{font-weight:700}.spec span{color:var(--mute);text-align:right}
 .link{display:inline-block;margin-top:18px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.shot{position:relative;width:min(72vw,300px);margin:0 auto;padding:8px;border-radius:46px;background:linear-gradient(155deg,#FFFFFF 0%,#E9E4DD 45%,#CFC8BF 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(20,16,16,.08),0 34px 60px -26px rgba(20,16,16,.45)}
+.shot .scr{position:relative;border-radius:38px;overflow:hidden;background:#fff;padding-top:34px}
+.shot img{display:block;width:100%;height:auto}
+.shot .island{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:30%;height:20px;background:#000;border-radius:99px;z-index:2}
 @media(min-width:900px){.where{grid-template-columns:1fr 1fr;align-items:center}.shot{order:2}}
 
 /* process */
@@ -273,6 +274,13 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px so
 select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 textarea{min-height:84px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#A79C95}
+.prods{display:grid;gap:8px}
+.prods .lb{font-size:14px;font-weight:700}
+.prods small{font-size:13px;color:var(--mute);margin-top:-4px}
+.prow{display:grid;grid-template-columns:26px 1fr;gap:8px 10px;align-items:start}
+.prow+.prow{margin-top:10px}
+.prow .pn{grid-row:1/3;font:400 15px/1 var(--en);color:var(--red);padding-top:16px}
+@media(min-width:600px){.prow{grid-template-columns:26px 1fr 1.3fr}.prow .pn{grid-row:auto}.prow+.prow{margin-top:0}}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{display:none;font-size:12px;color:var(--red)}
 .bad .err{display:block}.bad input,.bad select,.bad .opts{border-color:var(--red)}
@@ -344,8 +352,11 @@ footer a{text-decoration:none}
     </div>
   </div>
   <div class="grp"><p>03 · PRODUCT</p>
-    <div class="f"><label for="pname">판매 희망 제품 <span class="req">*</span></label><input id="pname" name="product_name" required placeholder="제품명"><span class="err">제품명을 입력해 주세요</span></div>
-    <div class="f"><label for="purl">제품 URL <span class="req">*</span></label><input id="purl" name="product_url" type="url" inputmode="url" required placeholder="https://"><span class="err">올바른 주소를 입력해 주세요</span></div>
+    <div class="prods"><p class="lb">판매 희망 대표 제품 <span class="req">*</span></p><small>최대 3개까지 적어주세요 · 첫 번째는 필수예요</small>
+      <div class="prow"><span class="pn">01</span><div class="f"><input id="pname" name="product_name" required aria-label="대표 제품 1 제품명" placeholder="제품명"><span class="err">제품명을 입력해 주세요</span></div><div class="f"><input id="purl" name="product_url" type="url" inputmode="url" required aria-label="대표 제품 1 URL" placeholder="https://"><span class="err">올바른 주소를 입력해 주세요</span></div></div>
+      <div class="prow"><span class="pn">02</span><div class="f"><input id="pname2" name="product_name2" aria-label="대표 제품 2 제품명" placeholder="제품명 (선택)"><span class="err">제품명을 입력해 주세요</span></div><div class="f"><input id="purl2" name="product_url2" type="url" inputmode="url" aria-label="대표 제품 2 URL" placeholder="https://"><span class="err">올바른 주소를 입력해 주세요</span></div></div>
+      <div class="prow"><span class="pn">03</span><div class="f"><input id="pname3" name="product_name3" aria-label="대표 제품 3 제품명" placeholder="제품명 (선택)"><span class="err">제품명을 입력해 주세요</span></div><div class="f"><input id="purl3" name="product_url3" type="url" inputmode="url" aria-label="대표 제품 3 URL" placeholder="https://"><span class="err">올바른 주소를 입력해 주세요</span></div></div>
+    </div>
     <div class="row2">
       <div class="f"><label for="gift">방송 선물 <span class="req">*</span></label><input id="gift" name="gift_product" required placeholder="선물 제품"><span class="err">입력해 주세요</span></div>
       <div class="f"><label for="gqty">수량 <span class="req">*</span></label><input id="gqty" name="gift_qty" type="number" inputmode="numeric" min="10" step="1" required placeholder="10개 이상"><span class="err">10개 이상</span></div>
@@ -386,7 +397,7 @@ if(st){const vis=new Set();const ob=new IntersectionObserver(es=>{es.forEach(e=>
 const form=$('#form'),phone=$('#phone');
 phone.addEventListener('input',()=>{const d=phone.value.replace(/\D/g,'').slice(0,11);phone.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);});
 const urlOk=s=>{try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return u.hostname.includes('.');}catch(e){return false;}};
-const rules={brand:e=>e.value.trim().length>0,channel:e=>urlOk(e.value.trim()),name:e=>e.value.trim().length>1,phone:e=>/^010-\d{4}-\d{4}$/.test(e.value),pname:e=>e.value.trim().length>0,purl:e=>urlOk(e.value.trim()),gift:e=>e.value.trim().length>0,gqty:e=>Number(e.value)>=10&&Number.isInteger(Number(e.value))};
+const rules={brand:e=>e.value.trim().length>0,channel:e=>urlOk(e.value.trim()),name:e=>e.value.trim().length>1,phone:e=>/^010-\d{4}-\d{4}$/.test(e.value),pname:e=>e.value.trim().length>0,purl:e=>urlOk(e.value.trim()),pname2:e=>!$('#purl2').value.trim()||e.value.trim().length>0,purl2:e=>!e.value.trim()||urlOk(e.value.trim()),pname3:e=>!$('#purl3').value.trim()||e.value.trim().length>0,purl3:e=>!e.value.trim()||urlOk(e.value.trim()),gift:e=>e.value.trim().length>0,gqty:e=>Number(e.value)>=10&&Number.isInteger(Number(e.value))};
 const check=id=>{const el=$('#'+id),ok=rules[id](el);el.closest('.f').classList.toggle('bad',!ok);return ok;};
 Object.keys(rules).forEach(id=>$('#'+id).addEventListener('blur',()=>{if($('#'+id).value)check(id);}));
 form.addEventListener('change',e=>{if(e.target.name==='kakao')$('#kakaoF').classList.remove('bad');if(e.target.id==='agree')$('#agreeF').classList.remove('bad');});
@@ -398,7 +409,7 @@ form.addEventListener('submit',async e=>{
   if(!form.querySelector('input[name=kakao]:checked')){ok=false;$('#kakaoF').classList.add('bad');first=first||$('#kakaoF');}
   if(!$('#agree').checked){ok=false;$('#agreeF').classList.add('bad');first=first||$('#agree');}
   if(!ok){first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(first.focus)first.focus({preventScroll:true});return;}
-  const data=Object.fromEntries(new FormData(form).entries());if(data.category==='기타'&&data.category_etc)data.category='기타: '+data.category_etc.trim();delete data.category_etc;
+  const data=Object.fromEntries(new FormData(form).entries());if(data.category==='기타'&&data.category_etc)data.category='기타: '+data.category_etc.trim();delete data.category_etc;{const ns=[data.product_name,data.product_name2,data.product_name3],us=[data.product_url,data.product_url2,data.product_url3];const ix=[0,1,2].filter(i=>(ns[i]||'').trim()||(us[i]||'').trim());if(ix.length>1){data.product_name=ix.map((i,k)=>(k+1)+') '+(ns[i]||'').trim()).join('\n');data.product_url=ix.map((i,k)=>(k+1)+') '+(us[i]||'').trim()).join('\n');}['product_name2','product_name3','product_url2','product_url3'].forEach(k=>delete data[k]);}
   data.agree='동의';data.submitted_at=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});data.utm=utm;data.page=location.href;
   const b=$('#submit');b.disabled=true;b.textContent='접수 중…';
   try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
