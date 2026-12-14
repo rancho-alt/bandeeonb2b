@@ -274,6 +274,12 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px so
 select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 textarea{min-height:84px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#A79C95}
+.kwarn{margin-top:10px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(200,16,46,.07);color:var(--red);font-size:14px;font-weight:700;line-height:1.55}
+.kdlg{margin:auto;border:0;padding:28px 24px 24px;max-width:min(92vw,420px);background:var(--white);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,16,16,.5)}
+.kdlg::backdrop{background:rgba(20,16,16,.55)}
+.kdlg .kt{font:400 24px/1.2 var(--hd);color:var(--red);margin-bottom:10px}
+.kdlg p{font-size:16px;line-height:1.6}
+.kdlg .btn{width:100%;margin-top:20px}
 .prods{display:grid;gap:8px}
 .prods .lb{font-size:14px;font-weight:700}
 .rows{display:grid;gap:8px}
@@ -379,7 +385,7 @@ footer a{text-decoration:none}
         <label class="opt"><input type="radio" name="kakao" value="발송 가능">네, 보낼 수 있어요</label>
         <label class="opt"><input type="radio" name="kakao" value="상담 후 결정">상담해 보고 정할게요</label>
         <label class="opt"><input type="radio" name="kakao" value="채널 없음/발송 불가">채널이 없거나 보내기 어려워요</label>
-      </div><span class="err">하나를 선택해 주세요</span></div>
+      </div><span class="err">하나를 선택해 주세요</span><p class="kwarn" id="kWarn" hidden>카카오 플친 발송이 어려우면 반디온라이브와 협업이 어려워요. 플친 발송은 방송 매출을 만드는 핵심이라 꼭 필요해요.</p></div>
     <div class="f"><label for="friends">브랜드 카카오 플친 수</label><input id="friends" name="kakao_friends" inputmode="numeric" placeholder="예: 약 50,000명"></div>
     <div class="f"><label for="memo">하고 싶은 말 · 궁금한 점</label><textarea id="memo" name="memo" placeholder="자유롭게 남겨주세요. 희망 방송 시기, 궁금한 점 등 무엇이든 좋아요"></textarea></div>
   </div>
@@ -389,7 +395,7 @@ footer a{text-decoration:none}
     <span class="err" style="margin-left:30px">동의가 필요해요</span>
   </div>
   <button class="btn red" type="submit" id="submit">협업 신청서 제출하기 →</button>
-</form>
+<dialog class="kdlg" id="kDlg"><p class="kt">잠깐만요!</p><p>카카오 플친 발송이 어려우면 반디온라이브와 협업이 어려워요. 플친 발송은 방송 매출을 만드는 핵심이라 꼭 필요해요.</p><button type="button" class="btn red" id="kOk">확인했어요</button></dialog></form>
 <div class="done" id="done" role="status" aria-live="polite"><div class="big2">THANK YOU</div><h3>신청이 접수됐어요</h3><p><b id="doneBrand"></b> 담당자님께 2영업일 내 전화드릴게요.</p></div>
 </div>
 </div></section>
@@ -411,9 +417,10 @@ const urlOk=s=>{try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);retu
 const rules={brand:e=>e.value.trim().length>0,channel:e=>urlOk(e.value.trim()),name:e=>e.value.trim().length>1,phone:e=>/^010-\d{4}-\d{4}$/.test(e.value),pname:e=>e.value.trim().length>0,purl:e=>urlOk(e.value.trim()),gift:e=>e.value.trim().length>0,gqty:e=>{const v=Number(e.value),t=[...document.querySelectorAll('#grows .prow')].reduce((a,r)=>a+(Number(r.querySelectorAll('input')[1].value)||0),0);return v>=1&&Number.isInteger(v)&&t>=10;}};
 const check=id=>{const el=$('#'+id),ok=rules[id](el);el.closest('.f').classList.toggle('bad',!ok);return ok;};
 Object.keys(rules).forEach(id=>$('#'+id).addEventListener('blur',()=>{if($('#'+id).value)check(id);}));
-form.addEventListener('change',e=>{if(e.target.name==='kakao')$('#kakaoF').classList.remove('bad');if(e.target.id==='agree')$('#agreeF').classList.remove('bad');});
+form.addEventListener('change',e=>{if(e.target.name==='kakao'){const no=e.target.value==='채널 없음/발송 불가';$('#kWarn').hidden=!no;const d=$('#kDlg');if(no&&d&&d.showModal)d.showModal();}if(e.target.name==='kakao')$('#kakaoF').classList.remove('bad');if(e.target.id==='agree')$('#agreeF').classList.remove('bad');});
 $('#cat').addEventListener('change',e=>{const o=$('#catEtc');o.hidden=e.target.value!=='기타';if(!o.hidden)o.focus();});
 document.querySelectorAll('.addp').forEach(btn=>btn.addEventListener('click',()=>{const rows=$('#'+btn.dataset.rows),n=rows.children.length+1;if(n>20)return;const r=rows.lastElementChild.cloneNode(true);r.querySelector('.pn').textContent=String(n).padStart(2,'0');r.querySelectorAll('input').forEach((i,k)=>{i.value='';i.removeAttribute('id');i.removeAttribute('name');i.removeAttribute('required');const al=i.getAttribute('aria-label')||'';i.setAttribute('aria-label',al.replace(/\d+/,n));if(!k&&!/\(선택\)/.test(i.placeholder))i.placeholder+=' (선택)';});r.querySelectorAll('.f').forEach(f=>f.classList.remove('bad'));rows.appendChild(r);r.querySelector('input').focus();if(n>=20)btn.hidden=true;}));
+$('#kOk').addEventListener('click',()=>$('#kDlg').close());
 const utm=(()=>{try{const q=new URLSearchParams(location.search);return['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)||'').join('/');}catch(e){return'';}})();
 form.addEventListener('submit',async e=>{
   e.preventDefault();let ok=true,first=null;
