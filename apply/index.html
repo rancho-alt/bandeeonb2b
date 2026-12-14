@@ -83,8 +83,9 @@ img,video{display:block;max-width:100%}
 .side u{text-decoration:none;display:block;width:28px;height:1px;background:var(--ink);margin-top:8px}.side.r u{margin-left:auto}
 .cover .copy{margin-top:28px}
 .cover .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-bottom:40px}
-.cover .cta small{font-size:13px;color:var(--mute)}
-.cover .cta small b{color:var(--red)}
+.bubble{position:relative;margin-left:12px;padding:10px 14px;background:var(--white);border:1.5px solid var(--ink);border-radius:14px;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.bubble b{color:var(--red)}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:var(--white);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
 @media(min-width:900px){
  .cover .w{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
  .stage{grid-column:2;grid-row:1;height:690px;margin:24px 0 40px}
@@ -126,12 +127,13 @@ img,video{display:block;max-width:100%}
 @media(min-width:900px){.steps3{grid-template-columns:repeat(3,1fr);column-gap:40px}.steps3 li{grid-template-columns:1fr;border-bottom:1px solid var(--line)}}
 
 /* cases */
-.case{margin-top:40px}
+.case{margin-top:40px;display:grid;gap:20px;grid-template-areas:"head" "vid" "data"}
+.chead{grid-area:head}.case .vid{grid-area:vid}.cdata{grid-area:data}
 .case+.case{margin-top:64px}
 .case .lab{display:flex;align-items:center;gap:10px;font:400 12px/1 var(--en);letter-spacing:.14em}
 .case .lab b{background:var(--ink);color:var(--paper);padding:6px 9px;font-weight:400}
 .case .lab b.inf{background:var(--red)}
-.case h3{font:400 clamp(28px,7.6vw,44px)/1.12 var(--hd);margin-top:14px}
+.case h3{font:400 clamp(28px,7.6vw,48px)/1.12 var(--hd);margin-top:14px}
 .case .who{font-size:14px;color:var(--mute);margin-top:8px}
 .cgrid{display:grid;gap:20px;margin-top:22px}
 .vid{position:relative;aspect-ratio:4/5;background:#000;overflow:hidden}
@@ -152,7 +154,7 @@ img,video{display:block;max-width:100%}
 .tip b{font:400 18px/1.1 var(--en);display:block}
 @media(min-width:900px){.fig{height:300px}.cgrid>div:last-child{display:flex;flex-direction:column;justify-content:flex-end}}
 
-@media(min-width:900px){.cgrid{grid-template-columns:1fr 1fr;align-items:stretch;gap:48px}.case.flip .vid{order:2}}
+@media(min-width:900px){.case{grid-template-columns:380px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"vid head" "vid data";column-gap:64px;row-gap:28px;align-items:start}.case.flip{grid-template-columns:1fr 380px;grid-template-areas:"head vid" "data vid"}.case .vid{aspect-ratio:9/16;border-radius:20px}.cdata{align-self:end}.case+.case{margin-top:120px}}
 
 /* roles */
 .roles{background:var(--deep);color:var(--paper)}
@@ -233,7 +235,8 @@ form .btn{width:100%;min-height:60px;font-size:17px}
 
 /* end */
 .end{background:var(--ink);color:var(--paper);text-align:center;padding:80px 0 120px}
-.end .giant{font:400 clamp(64px,20vw,200px)/.86 var(--en);letter-spacing:-.01em}
+.end .giant{font:400 clamp(56px,16vw,200px)/.86 var(--en);letter-spacing:-.01em}
+.end .giant .nw{white-space:nowrap}
 .end .giant em{font-style:normal;color:var(--red)}
 .end p{color:#B9AEA6;margin-top:18px}
 .end .btn{margin-top:26px;background:var(--red)}
@@ -253,7 +256,7 @@ footer a{text-decoration:none}
 <body>
 <header class="top"><div class="w">
   <a class="logo" href="../"><img src="https://cdn.morulive.com/45/site-branding/2026/09/21/8044c06a-2249-435a-81a3-f0c963c3888f.webp" alt="반디온라이브" width="128" height="32"></a>
-  <nav><a href="../">소개 보기</a></nav>
+  <nav><a href="/">왜 반디온</a><a href="/">성과</a><a href="/">진행 방식</a><a href="/">FAQ</a></nav>
   <a class="btn" href="../">소개 보기</a>
 </div></header>
 
