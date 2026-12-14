@@ -107,12 +107,12 @@ img,video{display:block;max-width:100%}
 
 /* proof numbers */
 .nums{display:grid;grid-template-columns:1fr;border-top:1px solid var(--ink)}
-.nums div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.nums strong{font:400 clamp(52px,15vw,96px)/.9 var(--en);letter-spacing:-.01em}
-.nums strong em{font-style:normal;color:var(--red)}
-.nums span{font-size:14px;color:var(--mute);text-align:right}
-.src{font-size:12px;color:var(--mute);margin-top:12px}
-@media(min-width:900px){.nums{grid-template-columns:repeat(3,1fr);column-gap:40px}.nums div{display:block}.nums span{display:block;text-align:left;margin-top:10px}}
+.nums div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.nums strong{font:400 clamp(46px,13vw,84px)/.95 var(--en);letter-spacing:.01em;white-space:nowrap}
+.nums strong em{font-style:normal;color:var(--red);margin:0 .06em}
+.nums span{font-size:16px;font-weight:700;color:#3A3330;text-align:right}
+.src{font-size:14px;color:#5A514D;margin-top:16px;line-height:1.6}
+@media(min-width:900px){.nums{grid-template-columns:repeat(3,1fr)}.nums div{display:block;padding:32px 32px 32px 0}.nums div+div{padding-left:40px;border-left:1px solid var(--line)}.nums span{display:block;text-align:left;margin-top:16px;font-size:19px}}
 
 /* revenue timeline */
 .rev{background:var(--white)}
