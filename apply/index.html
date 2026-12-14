@@ -159,6 +159,20 @@ img,video{display:block;max-width:100%}
 
 @media(min-width:900px){.case{grid-template-columns:380px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"vid head" "vid data";column-gap:64px;row-gap:28px;align-items:start}.case.flip{grid-template-columns:1fr 380px;grid-template-areas:"head vid" "data vid"}.case .vid{aspect-ratio:9/16;border-radius:20px}.cdata{align-self:end}.case+.case{margin-top:120px}}
 
+.sellers .grid6{display:grid;gap:16px;margin-top:40px}
+.sl{background:var(--white);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.sl .av{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:400 30px/1 var(--en)}
+.sl:nth-child(3n+2) .av{background:var(--red);color:var(--white)}
+.sl:nth-child(3n) .av{background:var(--paper2);color:var(--ink)}
+.sl .ty{margin-top:18px;font:700 14px/1 var(--bd);color:var(--red)}
+.sl h3{font:400 28px/1.2 var(--hd);margin-top:8px}
+.sl .tr{font-size:16px;line-height:1.55;color:#4F4743;margin-top:8px}
+.sl .rec{margin-top:auto;padding-top:20px}
+.sl .rec span{display:block;font-size:13px;font-weight:700;color:var(--mute);padding-top:16px;border-top:1px solid var(--line)}
+.sl .rec ul{list-style:none;padding:0;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.sl .rec li{font-size:14px;font-weight:700;padding:7px 12px;background:var(--paper);border:1px solid var(--line)}
+@media(min-width:600px){.sellers .grid6{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.sellers .grid6{grid-template-columns:repeat(3,1fr);gap:20px}.sl{padding:32px}}
 /* format page */
 .steps7{background:var(--white);border-bottom:1px solid var(--ink)}
 .sec.fmt{background:var(--paper2)}
@@ -344,7 +358,7 @@ footer a{text-decoration:none}
 <body>
 <header class="top"><div class="w">
   <a class="logo" href="../"><img src="https://cdn.morulive.com/45/site-branding/2026/09/21/8044c06a-2249-435a-81a3-f0c963c3888f.webp" alt="반디온라이브" width="128" height="32"></a>
-  <nav><a href="/">Why 반디온</a><a href="/results/">성과</a><a href="/process/">진행 방식</a><a href="/faq/">FAQ</a></nav>
+  <nav><a href="/">Why 반디온</a><a href="/results/">성과</a><a href="/process/">진행 방식</a><a href="/sellers/">셀러</a><a href="/faq/">FAQ</a></nav>
   <a class="btn" href="../">소개 보기</a>
 </div></header>
 
