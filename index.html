@@ -167,10 +167,19 @@ img,video{display:block;max-width:100%}
 .card.us{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .card.us .n{color:var(--red)}
 .card h3{font:400 22px/1.3 var(--hd);margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
-.chips li{font-size:14px;font-weight:700;padding:8px 12px;border:1px solid currentColor}
-.card.us .chips li{border-color:var(--line)}
-@media(min-width:900px){.two{grid-template-columns:1fr 1.4fr}}
+.tasks{list-style:none;padding:0;margin:20px 0 0}
+.tasks li{display:grid;grid-template-columns:28px 1fr 24px;gap:14px;align-items:center;padding:16px 0;border-top:1px solid rgba(243,238,230,.2)}
+.card.us .tasks li{border-color:var(--line)}
+.tasks svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card.us .tasks svg{stroke:var(--red)}
+.tasks b{display:block;font-size:17px;font-weight:700}
+.tasks span{display:block;font-size:14px;margin-top:3px;color:rgba(243,238,230,.72)}
+.card.us .tasks span{color:var(--mute)}
+.tasks i{width:24px;height:24px;border-radius:50%;background:var(--paper);position:relative}
+.card.us .tasks i{background:var(--red)}
+.tasks i::after{content:"";position:absolute;left:8px;top:5px;width:6px;height:11px;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.card.us .tasks i::after{border-color:var(--white)}
+@media(min-width:900px){.two{grid-template-columns:1fr 1.25fr;align-items:start;gap:20px}.card{padding:32px}.tasks li{grid-template-columns:40px 1fr 24px}}
 
 /* where */
 .where{display:grid;gap:32px}
@@ -321,8 +330,8 @@ footer a{text-decoration:none}
   <p class="k">How It Works</p>
   <h2 class="h" style="margin-top:12px">브랜드는 2가지만.<br><em>나머지는 전부</em> 반디온.</h2>
   <div class="two">
-    <div class="card"><div class="n">2</div><h3>브랜드가 하는 일</h3><ul class="chips"><li>제품 준비</li><li>플친 발송 · 비용 50% 지원</li></ul></div>
-    <div class="card us"><div class="n">ALL</div><h3>반디온라이브가 하는 일</h3><ul class="chips"><li>판매 셀러 섭외</li><li>방송 송출</li><li>결제 관리</li><li>배송</li><li>CS</li></ul></div>
+    <div class="card"><div class="n">2</div><h3>브랜드가 하는 일</h3><ul class="tasks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><div><b>제품 준비</b><span>판매 제품과 방송 선물을 보내주세요</span></div><i></i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5z"/></svg><div><b>카카오 플친 발송</b><span>방송 소식을 알려주세요 · 비용 50% 반디온 부담</span></div><i></i></li></ul></div>
+    <div class="card us"><div class="n">ALL</div><h3>반디온라이브가 하는 일</h3><ul class="tasks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 10l2 2 4-4"/></svg><div><b>판매 셀러 섭외</b><span>제품에 맞는 쇼호스트·셀러를 섭외해요</span></div><i></i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg><div><b>방송 송출</b><span>라이브 진행과 송출을 맡아요</span></div><i></i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><div><b>결제 관리</b><span>방송 중 주문과 결제를 처리해요</span></div><i></i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h13v11H1zM14 9h4.5l3.5 4v3h-8"/><circle cx="5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><div><b>배송</b><span>주문 고객에게 상품을 보내드려요</span></div><i></i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/></svg><div><b>고객 CS</b><span>주문·배송 문의를 응대해요</span></div><i></i></li></ul></div>
   </div>
 </div></section>
 
