@@ -159,6 +159,15 @@ img,video{display:block;max-width:100%}
 @media(min-width:900px){.case{grid-template-columns:380px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"vid head" "vid data";column-gap:64px;row-gap:28px;align-items:start}.case.flip{grid-template-columns:1fr 380px;grid-template-areas:"head vid" "data vid"}.case .vid{aspect-ratio:9/16;border-radius:20px}.cdata{align-self:end}.case+.case{margin-top:120px}}
 
 /* format page */
+.steps7{background:var(--white);border-bottom:1px solid var(--ink)}
+.sec.fmt{background:var(--paper2)}
+.s7{list-style:none;padding:0;margin-top:36px;border-top:1px solid var(--ink)}
+.s7 li{display:grid;grid-template-columns:56px 1fr;column-gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+.s7 .no{grid-row:1/3;font:400 30px/1 var(--en);color:var(--red)}
+.s7 b{font-size:17px;font-weight:700}
+.s7 .ds{font-size:14px;color:var(--mute);margin-top:4px}
+@media(min-width:900px){.s7{display:grid;grid-template-columns:repeat(7,1fr)}.s7 li{display:block;padding:24px 18px 28px;border-bottom:0}.s7 li+li{border-left:1px solid var(--line)}.s7 li:first-child{padding-left:0}.s7 .no{display:block;font-size:48px;margin-bottom:22px}.s7 .ds{display:block}}
+
 .fmt .stats{display:grid;gap:0;padding:0;margin-top:36px;border-top:1px solid var(--ink)}
 .fmt .stats li{list-style:none;padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .fmt .stats b{font:400 56px/1 var(--en);color:var(--ink)}
@@ -313,9 +322,15 @@ footer a{text-decoration:none}
   <a class="btn" href="../apply/">협업 신청</a>
 </div></header>
 
-<section class="sec fmt" style="padding-top:48px"><div class="w rv">
+<section class="sec steps7" style="padding-top:48px"><div class="w rv">
+  <p class="k">Process</p>
+  <h1 class="h">신청부터 정산까지,<br><em>7단계</em>면 끝나요</h1>
+  <p class="sub">신청서만 남겨주세요. 나머지는 담당자가 함께해요.</p>
+  <ol class="s7"><li><span class="no">01</span><b>페이지에서 신청</b><span class="ds">신청서 작성, 3분이면 충분해요</span></li><li><span class="no">02</span><b>2영업일 내 연락</b><span class="ds">담당자가 직접 연락드려요</span></li><li><span class="no">03</span><b>판매 수수료 합의</b><span class="ds">제품과 조건에 맞춰 협의해요</span></li><li><span class="no">04</span><b>계약서 작성</b><span class="ds">합의한 조건으로 계약해요</span></li><li><span class="no">05</span><b>방송일·제품·가격 합의</b><span class="ds">편성 시간과 방송 특가를 확정해요</span></li><li><span class="no">06</span><b>방송 시작</b><span class="ds">쇼호스트가 라이브를 진행해요</span></li><li><span class="no">07</span><b>정산</b><span class="ds">방송 판매분을 정산해요</span></li></ol>
+</div></section>
+<section class="sec fmt"><div class="w rv">
   <p class="k">Format</p>
-  <h1 class="h">여러 브랜드가<br class="mb"> 한 무대에.<br><em>우리 브랜드</em><br class="mb"> 코너는 따로.</h1>
+  <h2 class="h">여러 브랜드가<br class="mb"> 한 무대에.<br><em>우리 브랜드</em><br class="mb"> 코너는 따로.</h2>
   <p class="sub">방송 내내 시청자가 머무르고, 우리 코너에서 매출이 모여요.</p>
   <ul class="stats">
     <li><b>2<small>회</small></b><span><strong>매주 정규 편성</strong>꾸준히 모이는 시청자</span></li>
