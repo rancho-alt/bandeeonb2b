@@ -555,7 +555,7 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycby4tuC8gkVTL-7awA1cLqyPd
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(document.querySelector('.cover'))document.querySelectorAll('.rv').forEach(el=>io.observe(el));else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 const st=$('.sticky');
 if(st){const vis=new Set();const ob=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));st.classList.toggle('hide',vis.size>0);},{threshold:0});['.cover','#apply','.end'].forEach(q=>{const el=$(q);if(el)ob.observe(el);});}
 
