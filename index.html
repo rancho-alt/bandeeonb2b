@@ -55,7 +55,7 @@ img,video{display:block;max-width:100%}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 18px/1 var(--hd)}
 .logo img{height:30px;width:auto;mix-blend-mode:multiply}
 .top nav{margin-left:auto;display:none;gap:28px;font-size:14px;color:var(--mute)}
-.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+.top nav a{text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700}
 .top .btn{margin-left:auto;min-height:38px;padding:0 16px;font-size:14px}
 @media(min-width:900px){.top nav{display:flex}.top .btn{margin-left:0}}
 
@@ -157,6 +157,48 @@ img,video{display:block;max-width:100%}
 
 @media(min-width:900px){.case{grid-template-columns:380px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"vid head" "vid data";column-gap:64px;row-gap:28px;align-items:start}.case.flip{grid-template-columns:1fr 380px;grid-template-areas:"head vid" "data vid"}.case .vid{aspect-ratio:9/16;border-radius:20px}.cdata{align-self:end}.case+.case{margin-top:120px}}
 
+/* format page */
+.fmt .stats{display:grid;gap:0;padding:0;margin-top:36px;border-top:1px solid var(--ink)}
+.fmt .stats li{list-style:none;padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.fmt .stats b{font:400 56px/1 var(--en);color:var(--ink)}
+.fmt br.mb{display:inline}
+.fmt .stats b small{font:400 .4em var(--hd);margin-left:4px}
+.fmt .stats span{font-size:15px;color:var(--mute)}
+.fmt .stats span strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.tl{margin-top:44px;background:var(--ink);color:var(--paper);padding:24px 20px}
+.tl .tlh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tl .air{font:400 14px/1 var(--en);letter-spacing:.06em;background:var(--red);color:var(--white);padding:7px 10px;display:inline-flex;align-items:center;gap:7px}
+.tl .air::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--white);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.tl h3{font:400 22px/1.2 var(--hd)}
+.tl .tln{font-size:13px;color:#B9AEA6;width:100%}
+.slots{position:relative;display:flex;flex-direction:column;gap:6px;margin-top:22px;padding-left:16px}
+.slots::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(243,238,230,.18)}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid rgba(243,238,230,.18);min-height:calc(var(--m)*1.6px + 24px)}
+.slot b{font-size:15px;font-weight:700}
+.slot time{font:400 14px/1 var(--en);letter-spacing:.03em;color:#B9AEA6;white-space:nowrap}
+.slot.me{background:var(--red);border-color:var(--red);color:var(--white)}
+.slot.me time{color:var(--white)}
+.slot.me b::after{content:"YOUR BRAND";display:block;font:400 11px/1 var(--en);letter-spacing:.08em;opacity:.8;margin-top:5px}
+.ph{position:absolute;left:-5px;top:0;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--paper);animation:phv 9s linear infinite}
+@keyframes phv{from{top:0}to{top:calc(100% - 12px)}}
+.axis{display:none}
+.tl .foot{margin-top:18px;font-size:14px;color:#B9AEA6}
+@media(min-width:900px){
+.fmt br.mb{display:none}
+.fmt .stats{grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.fmt .stats li{flex-direction:column;gap:12px;border-bottom:0;padding:28px 28px 28px 0}
+.fmt .stats li+li{border-left:1px solid var(--line);padding-left:28px}
+.fmt .stats b{font-size:84px}
+.tl{padding:48px;display:grid;grid-template-columns:300px 1fr;column-gap:56px}
+.tl .tlh{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;align-content:flex-start}
+.tl h3{font-size:34px;line-height:1.15}.tl .tln{margin:0}
+.tl .foot{grid-column:1;grid-row:2;align-self:end;margin:0;font-size:15px;line-height:1.6}
+.slots{grid-column:2;grid-row:1/3;margin-top:0;padding-left:24px}
+.slot{min-height:calc(var(--m)*2.4px + 24px);padding:16px 22px}
+.slot b{font-size:17px}.slot time{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.ph,.tl .air::before{animation:none}}
 /* roles */
 .roles{background:var(--deep);color:var(--paper)}
 .roles .k{color:#FF8A95}
@@ -266,7 +308,7 @@ footer a{text-decoration:none}
 <body>
 <header class="top"><div class="w">
   <a class="logo" href="./"><img src="https://cdn.morulive.com/45/site-branding/2026/09/21/8044c06a-2249-435a-81a3-f0c963c3888f.webp" alt="반디온라이브" width="128" height="32"></a>
-  <nav><a href="/">왜 반디온</a><a href="/">성과</a><a href="/">진행 방식</a><a href="/">FAQ</a></nav>
+  <nav><a href="/">왜 반디온</a><a href="/">성과</a><a href="/process/">진행 방식</a><a href="/">FAQ</a></nav>
   <a class="btn" href="./apply/">협업 신청</a>
 </div></header>
 
