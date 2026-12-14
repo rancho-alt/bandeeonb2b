@@ -56,7 +56,7 @@ img,video{display:block;max-width:100%}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 18px/1 var(--hd)}
 .logo img{height:30px;width:auto;mix-blend-mode:multiply}
 .top nav{margin-left:auto;display:none;gap:28px;font-size:14px;color:var(--mute)}
-.top nav a{text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700}
+.top nav a{text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:8px}
 .top .btn{margin-left:auto;min-height:38px;padding:0 16px;font-size:14px}
 @media(min-width:900px){.top nav{display:flex}.top .btn{margin-left:0}}
 
@@ -274,6 +274,12 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px so
 select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 textarea{min-height:84px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#A79C95}
+.kwarn{margin-top:10px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(200,16,46,.07);color:var(--red);font-size:14px;font-weight:700;line-height:1.55}
+.kdlg{margin:auto;border:0;padding:28px 24px 24px;max-width:min(92vw,420px);background:var(--white);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,16,16,.5)}
+.kdlg::backdrop{background:rgba(20,16,16,.55)}
+.kdlg .kt{font:400 24px/1.2 var(--hd);color:var(--red);margin-bottom:10px}
+.kdlg p{font-size:16px;line-height:1.6}
+.kdlg .btn{width:100%;margin-top:20px}
 .prods{display:grid;gap:8px}
 .prods .lb{font-size:14px;font-weight:700}
 .rows{display:grid;gap:8px}
