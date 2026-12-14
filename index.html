@@ -83,8 +83,9 @@ img,video{display:block;max-width:100%}
 .side u{text-decoration:none;display:block;width:28px;height:1px;background:var(--ink);margin-top:8px}.side.r u{margin-left:auto}
 .cover .copy{margin-top:28px}
 .cover .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-bottom:40px}
-.cover .cta small{font-size:13px;color:var(--mute)}
-.cover .cta small b{color:var(--red)}
+.bubble{position:relative;margin-left:12px;padding:10px 14px;background:var(--white);border:1.5px solid var(--ink);border-radius:14px;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.bubble b{color:var(--red)}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:var(--white);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
 @media(min-width:900px){
  .cover .w{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
  .stage{grid-column:2;grid-row:1;height:690px;margin:24px 0 40px}
@@ -267,7 +268,7 @@ footer a{text-decoration:none}
   <div class="copy">
     <span class="badge"><i></i>반디온라이브 파트너사 모집 중</span>
     <h1 class="h" style="margin-top:18px">제품만 주세요.<br>매출은<br><em>반디온라이브</em>가<br>만들어요.</h1>
-    <div class="cta"><a class="btn red" href="apply/">협업 신청하기 →</a><small>신청 후 <b>2영업일 내</b> 전화</small></div>
+    <div class="cta"><a class="btn red" href="apply/">협업 신청하기 →</a><span class="bubble"><b>2영업일 내</b> 연락드려요</span></div>
   </div>
 </div></section>
 
