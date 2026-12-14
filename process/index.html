@@ -189,7 +189,12 @@ img,video{display:block;max-width:100%}
 .slot time{font:400 14px/1 var(--en);letter-spacing:.03em;color:#B9AEA6;white-space:nowrap}
 .slot.me{background:var(--red);border-color:var(--red);color:var(--white)}
 .slot.me time{color:var(--white)}
-.slot.me b::after{content:"YOUR BRAND";display:block;font:400 11px/1 var(--en);letter-spacing:.08em;opacity:.8;margin-top:5px}
+.slot.mix{border:1.5px solid var(--red);background:rgba(200,16,46,.14)}
+.slot.mix b::after{color:#FF8A95;opacity:1}
+.slot.gift{min-height:0;padding:9px 16px;border:1px dashed rgba(243,238,230,.45);background:transparent}
+.slot.gift b{font:400 14px/1 var(--en);letter-spacing:.06em;color:#FFD27A}
+.slot.gift time{font:500 12px/1 var(--bd);letter-spacing:0;color:#B9AEA6}
+.slot b[data-t]::after{content:attr(data-t);display:block;font:400 11px/1 var(--en);letter-spacing:.08em;opacity:.8;margin-top:5px}
 .ph{position:absolute;left:-5px;top:0;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--paper);animation:phv 9s linear infinite}
 @keyframes phv{from{top:0}to{top:calc(100% - 12px)}}
 .axis{display:none}
@@ -338,10 +343,10 @@ footer a{text-decoration:none}
     <li><b>MULTI</b><span><strong>멀티 브랜드</strong>브랜드별 판매 시간을 미리 정해요</span></li>
   </ul>
   <div class="tl">
-    <div class="tlh"><span class="air">ON AIR</span><h3>라이브 편성표 예시</h3><span class="tln">편성은 브랜드와 협의해 정해요</span></div>
-    <div class="slots"><div class="slot " style="--m:20"><b>오프닝 · 선물 이벤트</b><time>0:00–0:20</time></div><div class="slot " style="--m:35"><b>A 브랜드 · 식품</b><time>0:20–0:55</time></div><div class="slot me" style="--m:35"><b>우리 브랜드 코너</b><time>0:55–1:30</time></div><div class="slot " style="--m:30"><b>B 브랜드 · 뷰티</b><time>1:30–2:00</time></div><div class="slot " style="--m:30"><b>C 브랜드 · 리빙</b><time>2:00–2:30</time></div><div class="slot " style="--m:30"><b>클로징 · 앵콜 특가</b><time>2:30–3:00</time></div><i class="ph" aria-hidden="true"></i></div>
+    <div class="tlh"><span class="air">ON AIR</span><h3>라이브 편성표 예시</h3><span class="tln">메인은 우리 브랜드 · 편성은 협의해 정해요</span></div>
+    <div class="slots"><div class="slot me" style="--m:40"><b data-t="ONLY YOUR BRAND">우리 브랜드만 · 식품</b><time>0:00–0:40</time></div><div class="slot gift" style="--m:5"><b>✦ 선물 이벤트</b><time>0:40–0:45</time></div><div class="slot mix" style="--m:40"><b data-t="YOUR BRAND + GUEST">우리 브랜드 + 다른 브랜드 상품</b><time>0:45–1:25</time></div><div class="slot gift" style="--m:5"><b>✦ 선물 이벤트</b><time>1:25–1:30</time></div><div class="slot me" style="--m:40"><b data-t="ONLY YOUR BRAND">우리 브랜드만 · 식품</b><time>1:30–2:10</time></div><div class="slot gift" style="--m:5"><b>✦ 선물 이벤트</b><time>2:10–2:15</time></div><div class="slot mix" style="--m:45"><b data-t="YOUR BRAND + GUEST">우리 브랜드 + 다른 브랜드 상품</b><time>2:15–3:00</time></div><i class="ph" aria-hidden="true"></i></div>
     <div class="axis"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span><span>2:30</span><span>3:00</span></div>
-    <p class="foot">선물 이벤트가 계속 이어져서, 시청자가 끝까지 머물러요.</p>
+    <p class="foot">30~40분마다 선물 이벤트가 열려서, 시청자가 끝까지 머물러요.</p>
   </div>
 </div></section>
 <section class="end"><div class="w rv">
