@@ -324,6 +324,16 @@ input::placeholder,textarea::placeholder{color:#A79C95}
 .sdlg>.btn{width:100%;margin-top:16px;border-radius:99px}
 @media(min-width:600px){.sgrid{grid-template-columns:1fr 1fr}.sdlg{padding:32px}}
 @media(min-width:900px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+.choice{display:grid;gap:16px;margin-top:36px}
+.ch{display:grid;gap:10px;padding:32px 28px;border-radius:28px;background:var(--white);text-decoration:none;color:var(--ink);box-shadow:0 1px 0 rgba(20,16,16,.04),0 18px 40px -24px rgba(20,16,16,.25);transition:transform .25s,box-shadow .25s}
+.ch:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(20,16,16,.35)}
+.ch .cn{font:400 16px/1 var(--en);letter-spacing:.1em;color:var(--red)}
+.ch b{font:400 clamp(30px,7vw,40px)/1.15 var(--hd)}
+.ch .cd{font-size:16px;line-height:1.6;color:#4F4743}
+.ch .ca{margin-top:12px;font-weight:700;font-size:16px}
+.ch.inf{background:var(--ink);color:var(--paper)}.ch.inf .cd{color:#B9AEA6}
+.swap{display:inline-block;margin-top:22px;font-weight:700;font-size:15px;color:var(--red);text-underline-offset:4px}
+@media(min-width:900px){.choice{grid-template-columns:1fr 1fr;gap:24px}.ch{padding:48px 44px;min-height:320px;align-content:end}}
 .kwarn{margin-top:10px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(200,16,46,.07);color:var(--red);font-size:14px;font-weight:700;line-height:1.55}
 .kdlg{margin:auto;border:0;padding:28px 24px 24px;max-width:min(92vw,420px);background:var(--white);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,16,16,.5)}
 .kdlg::backdrop{background:rgba(20,16,16,.55)}
@@ -480,12 +490,12 @@ footer a{text-decoration:none}
 </div></section>
 
 <section class="sec apply" id="apply"><div class="w">
-  <div class="formhead rv"><p class="k">Apply</p><h2 class="h">함께할<br>브랜드를<br><em>찾고 있어요</em></h2><p class="sub">2영업일 안에 전화드릴게요.</p></div>
+  <div class="formhead rv"><p class="k">Apply</p><h2 class="h">함께할<br>브랜드를<br><em>찾고 있어요</em></h2><p class="sub">2영업일 안에 연락드려요.</p><a class="swap" href="apply/influencer/">인플루언서이신가요? 인플루언서 신청서 →</a></div>
   <div class="rv"><form id="form" novalidate>
   <div class="grp"><p>01 · BRAND</p>
     <div class="f"><label for="brand">브랜드명 <span class="req">*</span></label><input id="brand" name="brand" required autocomplete="organization" placeholder="예: 멕시카나"><span class="err">브랜드명을 입력해 주세요</span></div>
     <div class="f"><label for="channel">주력 판매 채널 URL <span class="req">*</span></label><input id="channel" name="channel_url" type="url" inputmode="url" required placeholder="스마트스토어·자사몰 주소"><span class="err">올바른 주소를 입력해 주세요</span></div>
-    <div class="f"><label for="cat">유형</label><select id="cat" name="category"><option value="">선택</option><option>식품·외식</option><option>뷰티·퍼스널케어</option><option>생활·주방</option><option>패션·잡화</option><option>건강</option><option>유아·반려</option><option>디지털·가전</option><option>인플루언서</option><option>기타</option></select><input id="catEtc" name="category_etc" type="text" maxlength="40" placeholder="유형을 직접 입력해 주세요" hidden style="margin-top:8px"></div>
+    <div class="f"><label for="cat">유형</label><select id="cat" name="category"><option value="">선택</option><option>식품·외식</option><option>뷰티·퍼스널케어</option><option>생활·주방</option><option>패션·잡화</option><option>건강</option><option>유아·반려</option><option>디지털·가전</option><option>기타</option></select><input id="catEtc" name="category_etc" type="text" maxlength="40" placeholder="유형을 직접 입력해 주세요" hidden style="margin-top:8px"></div>
   </div>
   <div class="grp"><p>02 · CONTACT</p>
     <div class="row2">
@@ -537,7 +547,7 @@ footer a{text-decoration:none}
     <details><summary>수수료는 어떻게 정하나요?</summary><p>제품과 조건을 보고 상담에서 함께 정해요.</p></details>
     <details><summary>선물은 왜 10개 이상인가요?</summary><p>방송 중 여러 번 이벤트를 열어 시청자를 끝까지 붙잡기 위해서예요.</p></details>
     <details><summary>플친 발송은 꼭 해야 하나요?</summary><p>필수는 아니지만 효과가 가장 커요. 발송비는 50%씩 나눠요.</p></details>
-    <details><summary>인플루언서도 신청할 수 있나요?</summary><p>네. 유형에서 '인플루언서'를 선택해 주세요.</p></details>
+    <details><summary>인플루언서도 신청할 수 있나요?</summary><p>네. 판매할 상품은 반디온이 준비해요. <a href="/apply/influencer/">인플루언서 신청서</a>로 신청해 주세요.</p></details>
   </div>
 </div></section>
 
