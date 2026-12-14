@@ -276,7 +276,10 @@ textarea{min-height:84px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#A79C95}
 .prods{display:grid;gap:8px}
 .prods .lb{font-size:14px;font-weight:700}
-#prows{display:grid;gap:8px}
+.rows{display:grid;gap:8px}
+.prow.grow{grid-template-columns:26px 1fr 96px}
+.grow .pn{grid-row:auto}
+@media(min-width:600px){.prow.grow{grid-template-columns:26px 1fr 160px}}
 .addp{justify-self:start;margin:4px 0 0 36px;padding:10px 16px;border:1.5px dashed var(--ink);background:transparent;font:700 14px/1 var(--bd);color:var(--ink);cursor:pointer}
 .addp:hover{border-style:solid;background:var(--ink);color:var(--white)}
 .prods small{font-size:13px;color:var(--mute);margin-top:-4px}
@@ -356,15 +359,18 @@ footer a{text-decoration:none}
   </div>
   <div class="grp"><p>03 · PRODUCT</p>
     <div class="prods"><p class="lb">판매 희망 대표 제품 <span class="req">*</span></p><small>첫 번째는 필수예요 · 더 있으면 + 버튼으로 추가해 주세요</small>
-<div id="prows">
+<div id="prows" class="rows">
       <div class="prow"><span class="pn">01</span><div class="f"><input id="pname" name="product_name" required aria-label="대표 제품 1 제품명" placeholder="제품명"><span class="err">제품명을 입력해 주세요</span></div><div class="f"><input id="purl" name="product_url" type="url" inputmode="url" required aria-label="대표 제품 1 URL" placeholder="https://"><span class="err">올바른 주소를 입력해 주세요</span></div></div>
       <div class="prow"><span class="pn">02</span><div class="f"><input class="pnm" aria-label="대표 제품 2 제품명" placeholder="제품명 (선택)"><span class="err">제품명을 입력해 주세요</span></div><div class="f"><input class="pul" type="url" inputmode="url" aria-label="대표 제품 2 URL" placeholder="https://"><span class="err">올바른 주소를 입력해 주세요</span></div></div>
       </div>
-      <button type="button" class="addp" id="addP">+ 제품 추가</button>
+      <button type="button" class="addp" data-rows="prows">+ 제품 추가</button>
     </div>
-    <div class="row2">
-      <div class="f"><label for="gift">방송 선물 <span class="req">*</span></label><input id="gift" name="gift_product" required placeholder="선물 제품"><span class="err">입력해 주세요</span></div>
-      <div class="f"><label for="gqty">수량 <span class="req">*</span></label><input id="gqty" name="gift_qty" type="number" inputmode="numeric" min="10" step="1" required placeholder="10개 이상"><span class="err">10개 이상</span></div>
+    <div class="prods"><p class="lb">방송 선물 <span class="req">*</span></p><small>총 10개 이상 · 더 있으면 + 버튼으로 추가해 주세요</small>
+      <div id="grows" class="rows">
+      <div class="prow grow"><span class="pn">01</span><div class="f"><input id="gift" name="gift_product" required aria-label="방송 선물 1 제품명" placeholder="선물 제품"><span class="err">선물 제품을 입력해 주세요</span></div><div class="f"><input id="gqty" name="gift_qty" type="number" inputmode="numeric" min="1" step="1" required aria-label="방송 선물 1 수량" placeholder="수량"><span class="err">총 10개 이상이어야 해요</span></div></div>
+      <div class="prow grow"><span class="pn">02</span><div class="f"><input aria-label="방송 선물 2 제품명" placeholder="선물 제품 (선택)"><span class="err">선물 제품을 입력해 주세요</span></div><div class="f"><input type="number" inputmode="numeric" min="1" step="1" aria-label="방송 선물 2 수량" placeholder="수량"><span class="err">수량을 입력해 주세요</span></div></div>
+      </div>
+      <button type="button" class="addp" data-rows="grows">+ 선물 추가</button>
     </div>
   </div>
   <div class="grp"><p>04 · KAKAO</p>
@@ -374,7 +380,7 @@ footer a{text-decoration:none}
         <label class="opt"><input type="radio" name="kakao" value="상담 후 결정">상담 후 결정</label>
         <label class="opt"><input type="radio" name="kakao" value="채널 없음/발송 불가">채널 없음 · 발송 어려움</label>
       </div><span class="err">하나를 선택해 주세요</span></div>
-    <div class="f"><label for="friends">플친 친구 수 (선택)</label><input id="friends" name="kakao_friends" inputmode="numeric" placeholder="예: 약 50,000명"></div>
+    <div class="f"><label for="friends">브랜드 카카오 플친 수</label><input id="friends" name="kakao_friends" inputmode="numeric" placeholder="예: 약 50,000명"></div>
     <div class="f"><label for="memo">메모 (선택)</label><textarea id="memo" name="memo" placeholder="희망 방송 시기 등"></textarea></div>
   </div>
   <div class="f" id="agreeF">
@@ -402,12 +408,12 @@ if(st){const vis=new Set();const ob=new IntersectionObserver(es=>{es.forEach(e=>
 const form=$('#form'),phone=$('#phone');
 phone.addEventListener('input',()=>{const d=phone.value.replace(/\D/g,'').slice(0,11);phone.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);});
 const urlOk=s=>{try{const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);return u.hostname.includes('.');}catch(e){return false;}};
-const rules={brand:e=>e.value.trim().length>0,channel:e=>urlOk(e.value.trim()),name:e=>e.value.trim().length>1,phone:e=>/^010-\d{4}-\d{4}$/.test(e.value),pname:e=>e.value.trim().length>0,purl:e=>urlOk(e.value.trim()),gift:e=>e.value.trim().length>0,gqty:e=>Number(e.value)>=10&&Number.isInteger(Number(e.value))};
+const rules={brand:e=>e.value.trim().length>0,channel:e=>urlOk(e.value.trim()),name:e=>e.value.trim().length>1,phone:e=>/^010-\d{4}-\d{4}$/.test(e.value),pname:e=>e.value.trim().length>0,purl:e=>urlOk(e.value.trim()),gift:e=>e.value.trim().length>0,gqty:e=>{const v=Number(e.value),t=[...document.querySelectorAll('#grows .prow')].reduce((a,r)=>a+(Number(r.querySelectorAll('input')[1].value)||0),0);return v>=1&&Number.isInteger(v)&&t>=10;}};
 const check=id=>{const el=$('#'+id),ok=rules[id](el);el.closest('.f').classList.toggle('bad',!ok);return ok;};
 Object.keys(rules).forEach(id=>$('#'+id).addEventListener('blur',()=>{if($('#'+id).value)check(id);}));
 form.addEventListener('change',e=>{if(e.target.name==='kakao')$('#kakaoF').classList.remove('bad');if(e.target.id==='agree')$('#agreeF').classList.remove('bad');});
 $('#cat').addEventListener('change',e=>{const o=$('#catEtc');o.hidden=e.target.value!=='기타';if(!o.hidden)o.focus();});
-const addP=$('#addP');if(addP)addP.addEventListener('click',()=>{const rows=$('#prows'),n=rows.children.length+1;if(n>20)return;const r=rows.lastElementChild.cloneNode(true);r.querySelector('.pn').textContent=String(n).padStart(2,'0');r.querySelectorAll('input').forEach((i,k)=>{i.value='';i.removeAttribute('id');i.removeAttribute('name');i.removeAttribute('required');i.setAttribute('aria-label','대표 제품 '+n+(k?' URL':' 제품명'));if(!k)i.placeholder='제품명 (선택)';});r.querySelectorAll('.f').forEach(f=>f.classList.remove('bad'));rows.appendChild(r);r.querySelector('input').focus();if(n>=20)addP.hidden=true;});
+document.querySelectorAll('.addp').forEach(btn=>btn.addEventListener('click',()=>{const rows=$('#'+btn.dataset.rows),n=rows.children.length+1;if(n>20)return;const r=rows.lastElementChild.cloneNode(true);r.querySelector('.pn').textContent=String(n).padStart(2,'0');r.querySelectorAll('input').forEach((i,k)=>{i.value='';i.removeAttribute('id');i.removeAttribute('name');i.removeAttribute('required');const al=i.getAttribute('aria-label')||'';i.setAttribute('aria-label',al.replace(/\d+/,n));if(!k&&!/\(선택\)/.test(i.placeholder))i.placeholder+=' (선택)';});r.querySelectorAll('.f').forEach(f=>f.classList.remove('bad'));rows.appendChild(r);r.querySelector('input').focus();if(n>=20)btn.hidden=true;}));
 const utm=(()=>{try{const q=new URLSearchParams(location.search);return['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)||'').join('/');}catch(e){return'';}})();
 form.addEventListener('submit',async e=>{
   e.preventDefault();let ok=true,first=null;
@@ -415,8 +421,9 @@ form.addEventListener('submit',async e=>{
   if(!form.querySelector('input[name=kakao]:checked')){ok=false;$('#kakaoF').classList.add('bad');first=first||$('#kakaoF');}
   if(!$('#agree').checked){ok=false;$('#agreeF').classList.add('bad');first=first||$('#agree');}
   document.querySelectorAll('#prows .prow').forEach((r,k)=>{if(!k)return;const [n,u]=r.querySelectorAll('input'),uv=u.value.trim(),nv=n.value.trim();const bn=!!uv&&!nv,bu=!!uv&&!urlOk(uv);n.closest('.f').classList.toggle('bad',bn);u.closest('.f').classList.toggle('bad',bu);if(bn||bu){ok=false;first=first||(bn?n:u);}});
+  document.querySelectorAll('#grows .prow').forEach((r,k)=>{if(!k)return;const [n,q]=r.querySelectorAll('input'),nv=n.value.trim(),qv=q.value.trim();const bn=!!qv&&!nv,bq=!!nv&&!(Number(qv)>=1);n.closest('.f').classList.toggle('bad',bn);q.closest('.f').classList.toggle('bad',bq);if(bn||bq){ok=false;first=first||(bn?n:q);}});
   if(!ok){first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(first.focus)first.focus({preventScroll:true});return;}
-  const data=Object.fromEntries(new FormData(form).entries());if(data.category==='기타'&&data.category_etc)data.category='기타: '+data.category_etc.trim();delete data.category_etc;{const L=[...document.querySelectorAll('#prows .prow')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(x=>x[0]||x[1]);if(L.length>1){data.product_name=L.map((x,k)=>(k+1)+') '+x[0]).join('\n');data.product_url=L.map((x,k)=>(k+1)+') '+x[1]).join('\n');}}
+  const data=Object.fromEntries(new FormData(form).entries());if(data.category==='기타'&&data.category_etc)data.category='기타: '+data.category_etc.trim();delete data.category_etc;{const L=[...document.querySelectorAll('#prows .prow')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(x=>x[0]||x[1]);{const G=[...document.querySelectorAll('#grows .prow')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(x=>x[0]);if(G.length>1){data.gift_product=G.map((x,k)=>(k+1)+') '+x[0]+' '+x[1]+'개').join('\n');data.gift_qty=String(G.reduce((a,x)=>a+(Number(x[1])||0),0));}}if(L.length>1){data.product_name=L.map((x,k)=>(k+1)+') '+x[0]).join('\n');data.product_url=L.map((x,k)=>(k+1)+') '+x[1]).join('\n');}}
   data.agree='동의';data.submitted_at=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});data.utm=utm;data.page=location.href;
   const b=$('#submit');b.disabled=true;b.textContent='접수 중…';
   try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
