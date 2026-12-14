@@ -320,7 +320,7 @@ footer a{text-decoration:none}
   <div class="grp"><p>01 · BRAND</p>
     <div class="f"><label for="brand">브랜드명 <span class="req">*</span></label><input id="brand" name="brand" required autocomplete="organization" placeholder="예: 멕시카나"><span class="err">브랜드명을 입력해 주세요</span></div>
     <div class="f"><label for="channel">주력 판매 채널 URL <span class="req">*</span></label><input id="channel" name="channel_url" type="url" inputmode="url" required placeholder="스마트스토어·자사몰 주소"><span class="err">올바른 주소를 입력해 주세요</span></div>
-    <div class="f"><label for="cat">유형</label><select id="cat" name="category"><option value="">선택</option><option>식품·외식</option><option>뷰티·퍼스널케어</option><option>생활·주방</option><option>패션·잡화</option><option>건강</option><option>유아·반려</option><option>디지털·가전</option><option>인플루언서</option><option>기타</option></select></div>
+    <div class="f"><label for="cat">유형</label><select id="cat" name="category"><option value="">선택</option><option>식품·외식</option><option>뷰티·퍼스널케어</option><option>생활·주방</option><option>패션·잡화</option><option>건강</option><option>유아·반려</option><option>디지털·가전</option><option>인플루언서</option><option>기타</option></select><input id="catEtc" name="category_etc" type="text" maxlength="40" placeholder="유형을 직접 입력해 주세요" hidden style="margin-top:8px"></div>
   </div>
   <div class="grp"><p>02 · CONTACT</p>
     <div class="row2">
@@ -375,6 +375,7 @@ const rules={brand:e=>e.value.trim().length>0,channel:e=>urlOk(e.value.trim()),n
 const check=id=>{const el=$('#'+id),ok=rules[id](el);el.closest('.f').classList.toggle('bad',!ok);return ok;};
 Object.keys(rules).forEach(id=>$('#'+id).addEventListener('blur',()=>{if($('#'+id).value)check(id);}));
 form.addEventListener('change',e=>{if(e.target.name==='kakao')$('#kakaoF').classList.remove('bad');if(e.target.id==='agree')$('#agreeF').classList.remove('bad');});
+$('#cat').addEventListener('change',e=>{const o=$('#catEtc');o.hidden=e.target.value!=='기타';if(!o.hidden)o.focus();});
 const utm=(()=>{try{const q=new URLSearchParams(location.search);return['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)||'').join('/');}catch(e){return'';}})();
 form.addEventListener('submit',async e=>{
   e.preventDefault();let ok=true,first=null;
@@ -382,7 +383,7 @@ form.addEventListener('submit',async e=>{
   if(!form.querySelector('input[name=kakao]:checked')){ok=false;$('#kakaoF').classList.add('bad');first=first||$('#kakaoF');}
   if(!$('#agree').checked){ok=false;$('#agreeF').classList.add('bad');first=first||$('#agree');}
   if(!ok){first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(first.focus)first.focus({preventScroll:true});return;}
-  const data=Object.fromEntries(new FormData(form).entries());
+  const data=Object.fromEntries(new FormData(form).entries());if(data.category==='기타'&&data.category_etc)data.category='기타: '+data.category_etc.trim();delete data.category_etc;
   data.agree='동의';data.submitted_at=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});data.utm=utm;data.page=location.href;
   const b=$('#submit');b.disabled=true;b.textContent='접수 중…';
   try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
