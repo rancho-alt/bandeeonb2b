@@ -60,11 +60,18 @@ img,video{display:block;max-width:100%}
 /* cover */
 .cover{position:relative;overflow:hidden;padding:28px 0 0}
 .issue{display:flex;justify-content:space-between;font:400 11px/1.4 var(--en);letter-spacing:.16em;color:var(--mute)}
-.stage{position:relative;margin-top:18px;height:min(132vw,620px)}
+.stage{position:relative;margin-top:18px;height:min(142vw,660px)}
 .big{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:400 min(46vw,330px)/.82 var(--en);color:var(--red);letter-spacing:-.01em;white-space:nowrap;user-select:none}
-.phone{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(52vw,290px);aspect-ratio:9/16;background:#000;box-shadow:0 30px 60px -24px rgba(20,16,16,.55)}
-.phone video{width:100%;height:100%;object-fit:cover}
-.onair{position:absolute;left:10px;top:10px;display:flex;gap:6px;font:700 11px/1 var(--bd)}
+.phone{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-2deg);width:min(54vw,290px);aspect-ratio:9/19.3;border-radius:16% / 7.4%;padding:3.4%;background:linear-gradient(145deg,#4a4544 0%,#1b1818 22%,#0c0a0a 60%,#2b2726 100%);box-shadow:inset 0 0 0 1.5px #5b5554,inset 0 0 0 3px #0a0808,0 40px 70px -28px rgba(20,16,16,.65),0 18px 30px -18px rgba(20,16,16,.5)}
+.phone::before,.phone::after{content:"";position:absolute;width:1.6%;background:linear-gradient(90deg,#2b2726,#55504f);border-radius:2px}
+.phone::before{left:-1.3%;top:19%;height:8%;box-shadow:0 calc(min(54vw,290px)*.24) 0 #3a3534}
+.phone::after{right:-1.3%;top:27%;height:13%}
+.pscr{position:relative;width:100%;height:100%;border-radius:13% / 6.2%;overflow:hidden;background:#000}
+.pscr video{width:100%;height:100%;object-fit:cover}
+.pscr .island{position:absolute;left:50%;top:2.2%;transform:translateX(-50%);width:32%;height:4.3%;background:#000;border-radius:99px;z-index:2}
+.pscr .glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 28%);pointer-events:none;z-index:2}
+.pscr .home{position:absolute;left:50%;bottom:1.4%;transform:translateX(-50%);width:36%;height:.7%;border-radius:99px;background:rgba(255,255,255,.8);z-index:2}
+.onair{position:absolute;left:8%;top:8.5%;z-index:3;display:flex;gap:6px;font:700 11px/1 var(--bd)}
 .onair b{background:var(--red);color:#fff;padding:5px 8px;display:flex;align-items:center;gap:5px}
 .onair b i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
 .onair span{background:rgba(0,0,0,.55);color:#fff;padding:5px 8px;font-variant-numeric:tabular-nums}
@@ -78,7 +85,7 @@ img,video{display:block;max-width:100%}
 .cover .cta small b{color:var(--red)}
 @media(min-width:900px){
  .cover .w{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
- .stage{grid-column:2;grid-row:1;height:600px;margin:10px 0 48px}
+ .stage{grid-column:2;grid-row:1;height:640px;margin:10px 0 48px}
  .cover .copy{margin-top:0}
  .cover .copy{grid-column:1;grid-row:1;align-self:center}
  .big{font-size:300px}
@@ -238,8 +245,8 @@ footer a{text-decoration:none}
 <section class="cover"><div class="w">
   <div class="stage" aria-hidden="true">
     <div class="big">LIVE</div>
-    <div class="phone"><video src="mexicana-live.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      <div class="onair"><b><i></i>LIVE</b><span id="vc">1,038</span></div></div>
+    <div class="phone"><div class="pscr"><video src="mexicana-live.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <span class="island"></span><span class="glare"></span><span class="home"></span></div></div>
   </div>
   <div class="copy">
     <p class="k">브랜드 · 인플루언서 파트너 모집</p>
@@ -391,7 +398,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const st=$('.sticky');
 if(st){const vis=new Set();const ob=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));st.classList.toggle('hide',vis.size>0);},{threshold:0});['.cover','#apply','.end'].forEach(q=>{const el=$(q);if(el)ob.observe(el);});}
 
-let v=1038;const vc=$('#vc');setInterval(()=>{v=Math.max(990,Math.min(1120,v+Math.round((Math.random()-.45)*9)));vc.textContent=v.toLocaleString('ko-KR');},1500);
 document.querySelectorAll('.vid').forEach(box=>{const vd=box.querySelector('video'),b=box.querySelector('button');
   new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vd.play().catch(()=>{}):vd.pause();}),{threshold:.4}).observe(vd);
   b.addEventListener('click',()=>{vd.muted=!vd.muted;if(!vd.muted){vd.currentTime=0;vd.play().catch(()=>{});}b.textContent=vd.muted?'소리 켜기':'소리 끄기';});});
